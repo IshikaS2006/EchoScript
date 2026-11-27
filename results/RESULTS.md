@@ -28,15 +28,15 @@ Fill in the `date` and `versions` fields when you commit.
 - WER above 1 is possible: inserted words count as errors.
 - File: `results/predictions/val_baseline_predictions.csv`
 - Notebook: `notebooks/03_baseline_full.ipynb`
-- date: ____
+- date: 15/11/2026
 
-## 3. Pretrained Whisper-small, our training clips (5,041): pending (notebook 04)
+## 3. Pretrained Whisper-small, our training clips (5,041): 
 
 | Measure | Value |
 |---|---|
-| WER | ____ |
-| Runaway clips | ____ of 5,041 |
-| Decode time | ____ |
+| WER | 1.7574 |
+| Runaway clips | 613 of 5,041 |
+| Decode time | 25.8 min |
 
 - File: `results/predictions/train_baseline_predictions.csv`
 - Used for Q2 (raw ASR output paired with the human reference)

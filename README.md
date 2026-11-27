@@ -9,16 +9,24 @@ Work in progress. It started as a take-home assignment from Josh Talks (AI Resea
 | Part | Status |
 |---|---|
 | Q1a: data checks and preprocessing | Done |
-| Q1b/c: baseline and fine-tuned Whisper-small, WER on FLEURS Hindi | Baseline done (pretrained: 0.81 WER on FLEURS Hindi, our setting); fine-tune In Progress || Q1d-g: error analysis, taxonomy, fixes | Not started |
-| Q2: number normalization, `[EN]` tagging | Not started |
+| Q1b/c: baseline and fine-tuned Whisper-small, WER on FLEURS Hindi | Baseline done (pretrained: 0.81 WER on FLEURS Hindi, our setting). Fine-tune not started |
+| Q2: number normalization, `[EN]` tagging | Raw pretrained outputs generated for our clips; cleanup not started |
 | Q3: spelling validation of the unique-word list | Not started |
 | Q4: lattice-based WER | Not started |
 | FastAPI + Streamlit demo (own extra, not in the assignment) | Not started |
 
-No model results are reported yet. They will be added only once the runs exist.
 
-## Results
-Numbers, exact settings and decisions are logged in `results/RESULTS.md`. Every number names the file and notebook that produced it.
+
+## Results so far
+
+Pretrained Whisper-small on FLEURS Hindi test (418 utterances), WER with the same normalization applied to reference and output:
+
+| Setting | WER |
+|---|---|
+| No normalization | 0.8603 |
+| Normalized (main setting) | 0.8096 |
+
+The assignment sheet lists 0.83 for the pretrained model. How that was computed is unknown to me. Exact settings, files, decisions and open items are in `results/RESULTS.md`. No fine-tuned results yet.
 
 ## Data 
 
@@ -53,9 +61,10 @@ python scripts/preprocess.py --force    # rebuild
 ## Layout
 
 ```
-notebooks/   data checks (outputs stripped before commit)
+notebooks/   01 data checks; 02-04 baseline runs on Kaggle (outputs stripped, numbers kept in results/RESULTS.md)
 scripts/     download, URL rewrite, preprocessing
 docs/        write-ups
+results/     RESULTS.md and prediction CSVs
 ```
 
 ## Known limitations
