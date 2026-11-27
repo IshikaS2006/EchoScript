@@ -41,14 +41,27 @@ Fill in the `date` and `versions` fields when you commit.
 - File: `results/predictions/train_baseline_predictions.csv`
 - Used for Q2 (raw ASR output paired with the human reference)
 
-## 4. Fine-tuned Whisper-small: pending
+## 4. Fine-tuned Whisper-small (full fine-tune, notebook 06)
+
+| Measure | Value |
+|---|---|
+| FLEURS A / B (main) / C | 0.4544 / 0.372 / 0.375 |
+| Val WER (capped) | 0.3823 |
+| Runaway val clips | 3 of 618 |
+| Validation loss by epoch | 0.3690, 0.3337 (best), 0.3366, 0.3478 |
+| Train time, peak memory | 53.6 min, 7.4 GB (T4) |
+
+Files: `results/predictions/finetuned_fleurs_predictions.csv`, `finetuned_val_predictions.csv`, `results/training_log.csv`, `results/run_config.json`.
+Versions: python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, datasets 3.6.0, jiwer 4.0.0.
+
+## 5. Baseline audit (notebook 07): pending
 
 ## Josh's table (Q1c) draft
 
 | Model | Hindi |
 |---|---|
 | Whisper Small (Pretrained) | 0.81 (ours, setting B); Josh's sheet says 0.83 |
-| FT Whisper Small (yours) | to be filled |
+| FT Whisper Small (yours) | 0.37 (ours, setting B). |
 
 ## Exact settings behind the numbers
 

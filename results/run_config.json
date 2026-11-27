@@ -1,0 +1,40 @@
+{
+  "model": "openai/whisper-small",
+  "method": "full fine-tune",
+  "smoke": false,
+  "seed": 42,
+  "lr": 1e-05,
+  "epochs": 4,
+  "batch": 16,
+  "grad_accum": 1,
+  "warmup_steps": 100,
+  "fp16": true,
+  "gradient_checkpointing": true,
+  "selection": "lowest validation loss per epoch",
+  "train_clips": 5041,
+  "val_clips": 618,
+  "train_text": "manifest text column (cleaned)",
+  "versions": {
+    "python": [
+      "3.13.16",
+      "(main,",
+      "Oct",
+      "1",
+      "2026,",
+      "15:40:24)",
+      "[GCC",
+      "13.3.0]"
+    ],
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "datasets": "3.6.0",
+    "jiwer": "4.0.0"
+  },
+  "results": {
+    "fleurs_A": 0.4544,
+    "fleurs_B": 0.372,
+    "fleurs_C": 0.375,
+    "val_wer": 0.3823,
+    "val_runaway": 3
+  }
+}
