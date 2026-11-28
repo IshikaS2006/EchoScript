@@ -9,7 +9,7 @@ Work in progress. It started as a take-home assignment from Josh Talks (AI Resea
 | Part | Status |
 |---|---|
 | Q1a: data checks and preprocessing | Done |
-| Q1b/c: baseline and fine-tuned Whisper-small, WER on FLEURS Hindi | Fine-tune and evaluation done: 0.81 (pretrained) to 0.37 (fine-tuned) WER on FLEURS Hindi. Baseline audit in progress |
+| Q1b/c: baseline and fine-tuned Whisper-small, WER on FLEURS Hindi | Fine-tune and evaluation done: 0.81 (pretrained) to 0.37 (fine-tuned) WER on FLEURS Hindi. Baseline audit passed |
 | Q2: number normalization, `[EN]` tagging | Raw pretrained outputs generated for our clips; cleanup not started |
 | Q3: spelling validation of the unique-word list | Not started |
 | Q4: lattice-based WER | Not started |
@@ -26,7 +26,7 @@ Whisper-small on the FLEURS Hindi test set (418 utterances). Same text normaliza
 
 On our own validation clips (618), the pretrained model scores 1.8873 (93 clips with runaway repetition) and the fine-tuned model 0.3823 (3 clips).
 
-The assignment sheet lists 0.83 for the pretrained model; how that was computed is unknown to me. A check that the pretrained number does not depend on library versions or generation settings is in progress (`notebooks/07_audit_baseline.ipynb`). Settings, files and decisions are in `results/RESULTS.md`.
+The assignment sheet lists 0.83 for the pretrained model; how that was computed is unknown to me. The pretrained number was re-run in a second session under two generation setups and reproduced exactly (`notebooks/07_audit_baseline.ipynb`). Settings, files and decisions are in `results/RESULTS.md`.
 
 ## Data 
 
