@@ -54,7 +54,16 @@ Fill in the `date` and `versions` fields when you commit.
 Files: `results/predictions/finetuned_fleurs_predictions.csv`, `finetuned_val_predictions.csv`, `results/training_log.csv`, `results/run_config.json`.
 Versions: python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, datasets 3.6.0, jiwer 4.0.0.
 
-## 5. Baseline audit (notebook 07): pending
+## 5. Baseline audit (notebook 07)
+
+Pretrained Whisper-small run under two generation setups in one session (python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, datasets 3.6.0, jiwer 4.0.0).
+
+| Setup | FLEURS A | FLEURS B | FLEURS C | Val WER | Val runaway |
+|---|---|---|---|---|---|
+| Default generation config (as notebook 03) | 0.8603 | 0.8096 | 0.81 | 1.8873 | 93 |
+| Config edits from the fine-tune notebook | 0.8603 | 0.8096 | 0.81 | 1.8873 | 93 |
+
+Both match the earlier notebook 03/04 numbers exactly. The baseline does not depend on library versions or on those generation settings.
 
 ## Josh's table (Q1c) draft
 
@@ -82,6 +91,11 @@ Versions: python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, datasets 3.6.
 | Clips under 0.3 s (21) | kept for now, not inspected | tiny share | error analysis points at them |
 | Baseline number to report | setting B | most defensible normalization | we learn how Josh computed 0.83 |
 | Decoding | greedy for every model | fair comparison, fast | beam search tested for both models |
+| Fine-tune method | full fine-tune of `openai/whisper-small` | my default pick; fits one T4 (7.4 GB peak); LoRA not tested | error analysis suggests overfitting to conversational speech, or time allows a LoRA comparison |
+| Training settings | lr 1e-5, batch 16, 4 epochs, 100 warmup steps, fp16, gradient checkpointing, seed 42 | common starting values for Whisper-small, not tuned | results look unstable or overfit |
+| Checkpoint choice | lowest validation loss: epoch 2 (loss by epoch 0.3690, 0.3337, 0.3366, 0.3478) | FLEURS was not used for any choice | validation has only 5 groups and the gaps are tiny |
+| GPU setup | Kaggle, one T4 (`CUDA_VISIBLE_DEVICES=0`) | batch size is exactly as set | none |
+| Baseline to report | pretrained 0.8096 (setting B); reproduced exactly in a second session with both generation setups | audit in notebook 07 | Josh's 0.83 turns out to use a different protocol worth matching |
 
 ## Observations (sample-based, not yet counted)
 

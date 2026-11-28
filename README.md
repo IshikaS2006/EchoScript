@@ -15,10 +15,6 @@ Work in progress. It started as a take-home assignment from Josh Talks (AI Resea
 | Q4: lattice-based WER | Not started |
 | FastAPI + Streamlit demo (own extra, not in the assignment) | Not started |
 
-
-
-## Results so far
-
 ## Results so far
 
 Whisper-small on the FLEURS Hindi test set (418 utterances). Same text normalization on reference and output, greedy decoding, fp16.
@@ -50,6 +46,17 @@ Raw recordings become 16 kHz mono clips plus a manifest.
 | Split by group, seed 42, 5 of 50 groups to validation | No speaker overlap between splits |
 
 Result: 5,659 clips, 11.68 h. Train 5,041 clips (10.27 h, 92 speakers, 45 groups), validation 618 clips (1.42 h, 10 speakers, 5 groups).
+
+## Key decisions
+
+| Decision | Choice |
+|---|---|
+| Method | Full fine-tune of Whisper-small (LoRA not tested) |
+| Epoch kept | 2 of 4, lowest validation loss; FLEURS never used to choose |
+| Reported baseline | Pretrained 0.8096 on FLEURS Hindi, reproduced exactly in a second session |
+| Data | 102 recordings, 5,659 clips (11.68 h), group-based split |
+
+Full log with reasons and revisit conditions: `results/RESULTS.md`.
 
 ## Fine-tuning
 
