@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "k_per_pool": 25,
+  "pools": [
+    {
+      "pool": "fleurs",
+      "error_utterances": 418,
+      "step": 16.72,
+      "offset": 12.941,
+      "wer_min": 0.125,
+      "wer_max": 0.857
+    },
+    {
+      "pool": "val",
+      "error_utterances": 539,
+      "step": 21.56,
+      "offset": 16.686,
+      "wer_min": 0.132,
+      "wer_max": 2.865
+    }
+  ]
+}
