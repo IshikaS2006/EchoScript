@@ -1,0 +1,137 @@
+﻿id,reference_has_digit,words,digits,outcome
+8,True,सौ,100,matches a digit in the reference
+11,False,दो,2,reference keeps the words (harm)
+14,False,पांच,5,other (number wrong or elsewhere)
+28,False,दो,2,reference keeps the words (harm)
+29,False,दो,2,reference keeps the words (harm)
+39,True,उन्नतिस,29,matches a digit in the reference
+45,False,पांच,5,reference keeps the words (harm)
+61,True,सौ,100,matches a digit in the reference
+62,True,सौ,100,matches a digit in the reference
+65,True,बीस,20,other (number wrong or elsewhere)
+66,True,अस्सी,80,matches a digit in the reference
+85,True,आठ,8,other (number wrong or elsewhere)
+85,True,दस,10,other (number wrong or elsewhere)
+89,False,दो,2,reference keeps the words (harm)
+95,True,अठारा सौ उन्नासी,1879,other (number wrong or elsewhere)
+95,True,नौ,9,other (number wrong or elsewhere)
+102,False,दो,2,reference keeps the words (harm)
+104,False,दो,2,reference keeps the words (harm)
+108,False,दो,2,reference keeps the words (harm)
+111,True,तीस,30,reference keeps the words (harm)
+112,True,तीस हजार,30000,matches a digit in the reference
+127,True,छै,6,matches a digit in the reference
+154,True,बीस,20,matches a digit in the reference
+158,True,तीस,30,reference keeps the words (harm)
+169,False,दो,2,reference keeps the words (harm)
+173,False,दो,2,reference keeps the words (harm)
+186,True,दो,2,other (number wrong or elsewhere)
+190,True,दस,10,matches a digit in the reference
+190,True,ग्यारा,11,matches a digit in the reference
+191,True,दस हजार,10000,matches a digit in the reference
+197,False,दो,2,reference keeps the words (harm)
+198,True,पांच,5,other (number wrong or elsewhere)
+199,True,दो,2,other (number wrong or elsewhere)
+199,True,दो,2,other (number wrong or elsewhere)
+203,False,तेरह,13,reference keeps the words (harm)
+212,False,दो,2,reference keeps the words (harm)
+215,False,दो,2,reference keeps the words (harm)
+218,False,नौ,9,reference keeps the words (harm)
+219,True,तीन,3,other (number wrong or elsewhere)
+219,True,तीस हाजार,30000,other (number wrong or elsewhere)
+219,True,छै हजार,6000,matches a digit in the reference
+234,True,पचास,50,matches a digit in the reference
+238,True,चार सो,400,matches a digit in the reference
+238,True,ग्यारा सो,1100,matches a digit in the reference
+251,False,दो,2,reference keeps the words (harm)
+258,False,दो,2,reference keeps the words (harm)
+266,True,तीस,30,matches a digit in the reference
+268,True,बारह,12,reference keeps the words (harm)
+268,True,तीन,3,matches a digit in the reference
+268,True,दो,2,matches a digit in the reference
+277,True,आठ सो,800,matches a digit in the reference
+279,True,एक सौ पचास,150,matches a digit in the reference
+280,True,उन्नीस सौ,1900,other (number wrong or elsewhere)
+281,True,ग्यारा,11,matches a digit in the reference
+297,True,दस हजार,10000,matches a digit in the reference
+302,False,उन्नीस,19,reference keeps the words (harm)
+314,True,बीस,20,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+316,False,दो,2,other (number wrong or elsewhere)
+318,False,दो,2,reference keeps the words (harm)
+336,False,नौ,9,other (number wrong or elsewhere)
+357,True,छै हजार,6000,matches a digit in the reference
+365,False,दो,2,reference keeps the words (harm)
+371,True,पच्चीस,25,matches a digit in the reference
+371,True,तीस,30,matches a digit in the reference
+375,True,हजार,1000,other (number wrong or elsewhere)
+377,False,दो,2,reference keeps the words (harm)
+380,True,तीस हजार,30000,matches a digit in the reference
+381,True,बारा सो,1200,matches a digit in the reference
+386,False,दो,2,reference keeps the words (harm)
+386,False,दो,2,reference keeps the words (harm)
+394,False,तीस,30,reference keeps the words (harm)
+394,False,तीन,3,reference keeps the words (harm)
+397,True,तीस,30,matches a digit in the reference
+397,True,तीस,30,matches a digit in the reference
+402,True,हजार,1000,other (number wrong or elsewhere)
+411,True,तीस,30,other (number wrong or elsewhere)

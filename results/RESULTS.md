@@ -65,6 +65,14 @@ Pretrained Whisper-small run under two generation setups in one session (python 
 
 Both match the earlier notebook 03/04 numbers exactly. The baseline does not depend on library versions or on those generation settings.
 
+## 6. Number fix (notebook 10)
+
+| Version | 65 utterances with numbers | 353 others | All 418 |
+|---|---|---|---|
+| Before | 0.4508 | 0.3564 | 0.3720 |
+| **A: convert every number (Josh's spec, our main version)** | **0.4302** | **0.3593** | **0.3710** |
+| B: convert only numbers of 10 or more | 0.4319 | 0.3568 | 0.3691 |
+
 ## Josh's table (Q1c) draft
 
 | Model | Hindi |

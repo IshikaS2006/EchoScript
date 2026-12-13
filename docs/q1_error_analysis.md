@@ -2,7 +2,7 @@
 
 Model: `openai/whisper-small`, full fine-tune on 5,041 clips (epoch 2 kept), greedy decoding, fp16. Test sets: FLEURS Hindi test (418 utterances, read speech) and our 618 validation clips (conversation). References and outputs in the examples are shown after the same normalisation used for scoring (punctuation removed, lowercased).
 
-Status: Q1d and Q1e are done. Q1f is proposed. **Q1g is planned, not yet run; no before/after number exists yet.**
+Status: Q1d, Q1e and Q1f are done. Q1g is done with the number converter (section 5); its measured effect is small.
 
 ## 1. Q1d: sampling strategy
 
@@ -231,7 +231,7 @@ FLEURS references write numbers as digits; the model writes number words. Exampl
 - Reference: 11 35 बजे अग्नि बचाव दल ने अंततः आग बुझा दी थी
 - Model output: ग्यारा प्यातालीस बजे अगने बचावदल ने अंतता आप बुजा दे थी
 - Errors: [11 35 → ग्यारा प्यातालीस] [अग्नि बचाव → अगने बचावदल] [दल → ∅] [अंततः आग बुझा दी → अंतता आप बुजा दे]
-- Likely cause: time '11 35' in the reference, 'ग्यारा प्यातालीस' from the model. The number words are themselves misspelled (ग्यारह, पैंतीस), so a converter needs fuzzy matching.
+- Likely cause: time '11 35' in the reference, 'ग्यारा प्यातालीस' from the model. The number words are misspelled (ग्यारा for ग्यारह), and 'प्यातालीस' sounds like पैंतालीस (45), not पैंतीस (35), so the number itself may be wrong too (please check by ear).
 
 **Example 4: fleurs 219** (WER 0.53)
 - Reference: हालांकि टुबर्क्युलोसिस वाले लोगों के पूरे समूह में एक्सडीआर टीबी का प्रतिशत अभी भी कम है दक्षिण अफ़्रीका में किसी भी विशेष समय पर कुल 330 000 लोगों में से 6 000 संक्रमित हैं
@@ -294,13 +294,36 @@ Ranking: by sample count the top three are Spelling (19), Words not recovered (1
 
 One more cheap fix, for the loops: collapse any word repeated more than the longest real run in the references (about 9 for 'जी'), or add a decoding guard. Test: the five loop clips, then the full sets.
 
-## 5. Q1g: fix to implement (planned, not run)
+## 5. Q1g: fix implemented and measured: Hindi number words to digits
 
-Plan: build the number converter above (it is also the Q2a deliverable). Targeted subset: the 65 FLEURS utterances with digits in the reference, with the five examples in section 2 shown before and after. Side-effect checks: the other 353 FLEURS utterances, and validation.
+Code: `scripts/hindi_numbers.py` (it is also the Q2a converter). Evaluation: `notebooks/10_number_fix.ipynb`, run on the 418 FLEURS predictions of the fine-tuned model. Rules written down in the code: two small numbers in a row ('दो चार बातें') stay as words, a lone 'एक' stays, repeated numbers ('दो दो') stay, 'अरब' and 'तेरा' are not numbers, 'सो' counts as 'सौ' only right after a number.
 
-Known problems already visible in the examples, so the gain will be lower than a perfect conversion: references write '330 000' and '11 35' with spaces, the model misspells number words (ग्यारा, प्यातालीस), sometimes gets the number itself wrong (तीस हाजार for 330 000), and one reference has Latin letters ('gmt'). I will report the measured change, whatever it is.
+Fixed before looking at results: **version A** = convert all numbers, exact spellings only (what Josh's Q2a asks for). Variations reported next to it: **B** = only numbers of 10 or more, **C** and **D** = A and B with fuzzy matching of misspelt number words. References were also tidied for scoring ('330 000' becomes '330000'). Targeted subset: the 65 FLEURS utterances with a digit in the reference; side-effect check: the other 353.
 
-Before/after results: _to be filled after the run._
+| Version (converter + reference tidying) | 65 digit utterances | 353 other | All 418 |
+|---|---|---|---|
+| Before (nothing changed) | 0.4508 | 0.3564 | 0.3720 |
+| Reference tidying only | 0.4537 | 0.3564 | 0.3724 |
+| **A: all numbers** | **0.4302** | 0.3593 | 0.3710 |
+| B: only numbers >= 10 | 0.4319 | 0.3568 | 0.3691 |
+| C: A + fuzzy | 0.4290 | 0.3593 | 0.3708 |
+| D: B + fuzzy | 0.4308 | 0.3568 | 0.3690 |
+
+The five examples from section 2 (version A, WER before to after): fleurs 39: 0.40 to 0.38; fleurs 279: 0.52 to 0.38; fleurs 281: 0.75 to 0.67; fleurs 219: 0.53 to 0.47; fleurs 381: 0.50 to 0.38.
+
+**What this shows**
+- On the targeted subset the fix helps: WER 0.4508 to 0.4302 with version A (about 0.02 lower). Over the whole test set it is small: 0.3720 to 0.3710 (A) or 0.3691 (B), about 0.003 at best. My earlier guess of 0.01 or more was too high.
+- Small numbers are the problem for version A. FLEURS references write 100 and up as digits every time (40 digit tokens, 0 words) and 10 to 99 mostly as digits (37 against 11), but 1 to 9 about half and half (23 digits, 27 words). Converting every number therefore turns words the reference keeps into digits: of the changes version A made in utterances with no digit in the reference, 25 hit a word the reference keeps (mostly 'दो'), and WER on those 353 rose from 0.3564 to 0.3593. Version B avoids most of that (0.3568).
+- Only a small part of the digit tokens is recovered: version A made 29 conversions that match a digit in the reference, against 110 digit tokens in the references. The rest are not converted or are wrong because the model's number words are misspelt or merged (fleurs 279 'दोसों', fleurs 39 'पंद्रामील', fleurs 219 'लाक' for 'लाख', fleurs 281 'प्यातालीस'), or the number itself is wrong.
+- Fuzzy matching adds almost nothing (about 0.001) and does not hurt.
+- Version B is the better setting on this test set. I chose it after seeing the table and the reference-style counts, so it is a post-hoc choice, and the A-versus-B gap on all 418 utterances (0.002) is small.
+
+Before/after examples (version A, converted spans only):
+- fleurs 279: 'एक सौ पचास' becomes 150 (reference 150). Not fixed: 'दोसों' for 200.
+- fleurs 381: 'बारा सो' becomes 1200 (reference 1200). Not fixed: 'जीम्टी' against Latin 'gmt'.
+- fleurs 281: 'ग्यारा' becomes 11. Not fixed: 'प्यातालीस'.
+- fleurs 39: 'उन्नतिस' becomes 29 (reference 29).
+- fleurs 219: 'छै हजार' becomes 6000 (matches the reference). 'तीन लाक तीस हाजार' becomes '3 लाक 30000', which is wrong (reference 330000), because 'लाक' is not recognised.
 
 ## 6. Caveats
 
