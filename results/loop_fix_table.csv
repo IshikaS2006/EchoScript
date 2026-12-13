@@ -1,0 +1,7 @@
+﻿set,subset,utterances,WER before,WER after
+fleurs,all utterances,418,0.372,0.3613
+fleurs,the real loops,1,6.2174,1.3913
+fleurs,everything else,417,0.359,0.359
+val,all utterances,618,0.3823,0.353
+val,the real loops,4,3.4155,0.8451
+val,everything else,614,0.3481,0.3474

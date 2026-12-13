@@ -2,7 +2,7 @@
 
 Model: `openai/whisper-small`, full fine-tune on 5,041 clips (epoch 2 kept), greedy decoding, fp16. Test sets: FLEURS Hindi test (418 utterances, read speech) and our 618 validation clips (conversation). References and outputs in the examples are shown after the same normalisation used for scoring (punctuation removed, lowercased).
 
-Status: Q1d, Q1e and Q1f are done. Q1g is done with the number converter (section 5); its measured effect is small.
+Status: Q1d, Q1e and Q1f are done. Q1g is done with two fixes, a number converter and a loop guard (section 5); the loop guard has the larger effect.
 
 ## 1. Q1d: sampling strategy
 
@@ -292,7 +292,7 @@ Ranking: by sample count the top three are Spelling (19), Words not recovered (1
 | Words not recovered (10 of 50) | Bias towards real words: (a) test beam search (5 beams) against greedy for both models; (b) pass rare terms through Whisper's text prompt; (c) rescore the n-best list with a Hindi n-gram language model built from the training text plus a public Hindi corpus. Flag low-confidence outputs (average token log-probability) for human re-transcription, which is the goal of Josh's Q3. | FLEURS WER with and without each step, same settings for both models; list of the 10 sampled rows to see which ones change. | Rare words and names are rare in any 10 hours of audio. The knowledge has to come from text, not from more of the same recordings. |
 | Numbers (15.6% of FLEURS utterances) | Rule-based number-words-to-digits converter: table for 0 to 99 (Hindi numbers are irregular), multipliers सौ / हज़ार / लाख / करोड़, year pattern ('उन्नीस सौ पचास'), an exception list for idioms ('दो-चार बातें', 'एक' as an article), and fuzzy matching of misspelled number words (ग्यारा→ग्यारह). Score with spaces inside digit groups removed ('330 000' → '330000'). | The 65 FLEURS utterances with digits, before and after; the other 353 as a side-effect check; validation unchanged, because its references use words. | The training labels use words, so more of the same labels teaches the model to keep writing words. |
 
-One more cheap fix, for the loops: collapse any word repeated more than the longest real run in the references (about 9 for 'जी'), or add a decoding guard. Test: the five loop clips, then the full sets.
+One more cheap fix, for the loops: cut repeats back to the longest repeat seen in the training references (implemented and measured in section 5).
 
 ## 5. Q1g: fix implemented and measured: Hindi number words to digits
 
@@ -324,6 +324,24 @@ Before/after examples (version A, converted spans only):
 - fleurs 281: 'ग्यारा' becomes 11. Not fixed: 'प्यातालीस'.
 - fleurs 39: 'उन्नतिस' becomes 29 (reference 29).
 - fleurs 219: 'छै हजार' becomes 6000 (matches the reference). 'तीन लाक तीस हाजार' becomes '3 लाक 30000', which is wrong (reference 330000), because 'लाक' is not recognised.
+
+### Second fix: loop guard (notebook 11)
+
+Code: `scripts/loop_guard.py`. The rule was fixed before looking at results: for repeat units of 1 to 4 words, take the longest repeat found in the **training** references (measured: {1: 8, 2: 5, 3: 3, 4: 2}) and cut any longer repeat in the model output back to that length. FLEURS and validation were not used to set it.
+
+| Set | Subset | Utterances | WER before | WER after |
+|---|---|---|---|---|
+| FLEURS | all | 418 | 0.3720 | **0.3613** |
+| FLEURS | the real loop | 1 | 6.2174 | 1.3913 |
+| FLEURS | everything else | 417 | 0.3590 | 0.3590 |
+| Validation | all | 618 | 0.3823 | **0.3530** |
+| Validation | the real loops | 4 | 3.4155 | 0.8451 |
+| Validation | everything else | 614 | 0.3481 | 0.3474 |
+
+- The guard changed 7 utterances: the 5 real loops, plus two where the model wrote far more 'जी' than the reference (96636_0053: 13 words against 8, WER 0.75 to 0.13; 96636_0005: 11 against 7, WER 0.71 to 0.29). No FLEURS utterance other than the loop was touched.
+- Both fixes together on FLEURS (loop guard, then number converter version B, references tidied): **0.3720 to 0.3584**. The loop guard alone is worth about 0.011, the number converter about 0.003.
+- The loop utterances are still far from right after the guard (WER 0.85 to 1.39), because the real speech after the loop was never written. The guard limits the damage; it does not recover the words.
+- The loops were found on these same test sets, and the limits come from the training references only. There is no separate held-out set to confirm the gain.
 
 ## 6. Caveats
 
